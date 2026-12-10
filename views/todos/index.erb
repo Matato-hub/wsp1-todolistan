@@ -1,8 +1,20 @@
+<a href="/todos">Alla todos</a>
+<a href="/todos/new">Ny todo</a>
+
+
 <h2>Här är dina to-dos:</h2>
 <ul>
-    <% @todo.each do |todo| %>
+    <% @todos.each do |todo| %>
     <li>
-        <h3> 
+        <a href="/todos/<%= todo["id"]%>">
+		<%= todo["name"] %>
+	    </a>
+        <form class="delete" action="/todos/<%= todo["id"]%>/delete" method="post">
+            <input type="submit" value="Ta bort">
+        </form>
+    </li>
+    <% end %>
 </ul>
 
+<h2>Här är dina färdiga to-dos:</h2>
 

@@ -20,4 +20,27 @@ class App < Sinatra::Base
         erb(:"todos/index")
     end 
 
+    get "/todos/new" do
+        erb(:"todos/new")
+    end
+
+    get "/todos/:id" do | id |
+        @todos = db.execute('SELECT * FROM todos WHERE id=?',id).first
+        ap @todos
+        erb(:"todos/show")
+    end
+
+    post '/todos' do
+      ap params
+      todo_name =  params["todo_name"]
+      todo_description = params["todo_description"]
+      db.execute("INSERT INTO todos(name, description) VALUES(?,?) ", [todo_name, todo_description])
+      redirect("/todos")
+    end
+
+    post "/todos/:id/delete" do | id |
+        db.execute("DELETE FROM todos WHERE id = ?", id)
+        redirect("/todos")
+    end
+
 end
